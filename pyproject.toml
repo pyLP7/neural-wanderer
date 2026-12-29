@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-wanderer"
+description = "Guess where on Earth a street-level scene was taken"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dynamic = ["version"]
+dependencies = ["torch>=2.4", "torchvision", "timm>=1.0", "numpy", "pillow"]
+
+[project.optional-dependencies]
+download = ["mapbox-vector-tile>=2.0", "truststore"]
+app = ["gradio>=5", "plotly"]
+video = ["av"]
+geoclip = ["geoclip>=1.2"]
+all = ["neural-wanderer[download,app,video,geoclip]"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+neural-wanderer = "neural_wanderer.__main__:main"
+
+[tool.setuptools]
+packages = ["neural_wanderer"]
+
+[tool.setuptools.dynamic]
+version = { attr = "neural_wanderer.__version__" }
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

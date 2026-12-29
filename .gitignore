@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+.ruff_cache/
+.pytest_cache/
+.gradio/
+.ipynb_checkpoints/
+/data/
+/runs/
+*.pt
+.env
+/showcase/
